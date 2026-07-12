@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Size Guide — Geagle</title><link rel="stylesheet" href="css/style.css"></head><body>
+<header id="site-header"></header>
+<main>
+<div class="wrap section-tight">
+<p class="eyebrow">FIT GUIDE</p><h1 class="h1" style="font-size:clamp(40px,7vw,72px);margin-top:8px;margin-bottom:40px">FIND YOUR SIZE</h1>
+<div class="quiz-card" style="max-width:640px;margin-bottom:64px">
+  <p class="eyebrow">FIT QUIZ</p><h3 class="h3" style="margin-top:8px;margin-bottom:4px">Not sure? Answer 3 questions.</h3>
+  <p class="muted" style="font-size:14px">We will recommend your best Geagle size.</p>
+  <div id="quiz">
+    <div class="quiz-step active" id="s1"><div class="quiz-options" style="margin-top:28px"><p class="eyebrow muted">STEP 1 — HEIGHT</p><button class="quiz-option" data-step="1" data-val="short">Under 5ft 4in / 163cm</button><button class="quiz-option" data-step="1" data-val="mid">5ft 4in to 5ft 8in / 163–173cm</button><button class="quiz-option" data-step="1" data-val="tall">Over 5ft 8in / 173cm+</button></div></div>
+    <div class="quiz-step" id="s2"><div class="quiz-options" style="margin-top:28px"><p class="eyebrow muted">STEP 2 — WAIST</p><button class="quiz-option" data-step="2" data-val="xs">Under 26in / 66cm</button><button class="quiz-option" data-step="2" data-val="s">26–28in / 66–71cm</button><button class="quiz-option" data-step="2" data-val="m">28–31in / 71–79cm</button><button class="quiz-option" data-step="2" data-val="l">31–34in / 79–86cm</button><button class="quiz-option" data-step="2" data-val="xl">Over 34in / 86cm+</button></div></div>
+    <div class="quiz-step" id="s3"><div class="quiz-options" style="margin-top:28px"><p class="eyebrow muted">STEP 3 — FIT PREFERENCE</p><button class="quiz-option" data-step="3" data-val="compressive">Compressive — locked in</button><button class="quiz-option" data-step="3" data-val="true">True to size</button><button class="quiz-option" data-step="3" data-val="relaxed">Relaxed — room to move</button></div></div>
+    <div class="quiz-step" id="sR"><div class="quiz-result"><p class="eyebrow" style="margin-top:32px">YOUR RECOMMENDED SIZE</p><div class="result-size" id="res-size">M</div><p class="lede center" id="res-note" style="margin:0 auto"></p><div style="display:flex;gap:16px;justify-content:center;margin-top:32px;flex-wrap:wrap"><a href="shop.html" class="btn">Shop in this size</a><button class="btn btn-outline" id="quiz-reset">Retake</button></div></div></div>
+  </div>
+</div>
+<hr class="divider" style="margin-bottom:48px">
+<h2 class="h2" style="margin-bottom:40px">SIZE CHARTS</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-bottom:64px" id="charts-grid">
+  <div><p class="eyebrow" style="margin-bottom:16px">BOTTOMS</p><table class="spec-table"><thead><tr><td style="color:var(--ink);font-weight:600">SIZE</td><td style="color:var(--ink);font-weight:600">WAIST (IN)</td><td style="color:var(--ink);font-weight:600">HIP (IN)</td></tr></thead><tbody><tr><td>XS</td><td>23–25</td><td>33–35</td></tr><tr><td>S</td><td>25–27</td><td>35–37</td></tr><tr><td>M</td><td>27–29</td><td>37–39</td></tr><tr><td>L</td><td>29–32</td><td>39–42</td></tr><tr><td>XL</td><td>32–35</td><td>42–45</td></tr></tbody></table></div>
+  <div><p class="eyebrow" style="margin-bottom:16px">TOPS &amp; BRAS</p><table class="spec-table"><thead><tr><td style="color:var(--ink);font-weight:600">SIZE</td><td style="color:var(--ink);font-weight:600">CHEST (IN)</td><td style="color:var(--ink);font-weight:600">BAND (IN)</td></tr></thead><tbody><tr><td>XS</td><td>30–32</td><td>26–28</td></tr><tr><td>S</td><td>32–34</td><td>28–30</td></tr><tr><td>M</td><td>34–36</td><td>30–32</td></tr><tr><td>L</td><td>36–39</td><td>32–35</td></tr><tr><td>XL</td><td>39–42</td><td>35–38</td></tr></tbody></table></div>
+</div>
+</div>
+</main>
+<footer id="site-footer"></footer>
+<script src="js/products-data.js"></script><script src="js/icons.js"></script><script src="js/cart.js"></script><script src="js/app.js"></script>
+<script>
+const ans={};
+function sizeFromAns(a){const m={xs:"XS",s:"S",m:"M",l:"L",xl:"XL"};let sz=m[a.waist]||"M";const ord=["XS","S","M","L","XL"];const i=ord.indexOf(sz);if(a.fit==="compressive"&&i>0)sz=ord[i-1];else if(a.fit==="relaxed"&&i<4)sz=ord[i+1];return sz}
+document.querySelectorAll(".quiz-option").forEach(b=>{b.addEventListener("click",()=>{const step=parseInt(b.dataset.step);if(step===1)ans.height=b.dataset.val;if(step===2)ans.waist=b.dataset.val;if(step===3)ans.fit=b.dataset.val;document.getElementById("s"+step).classList.remove("active");if(step<3){document.getElementById("s"+(step+1)).classList.add("active")}else{const sz=sizeFromAns(ans);document.getElementById("res-size").textContent=sz;document.getElementById("res-note").textContent="Based on your answers, we recommend size "+sz+".";document.getElementById("sR").classList.add("active")}})});
+document.getElementById("quiz-reset").addEventListener("click",()=>{document.querySelectorAll(".quiz-step").forEach(s=>s.classList.remove("active"));document.getElementById("s1").classList.add("active");Object.keys(ans).forEach(k=>delete ans[k])});
+if(window.matchMedia("(max-width:760px)").matches)document.getElementById("charts-grid").style.gridTemplateColumns="1fr";
+</script>
+</body></html>
